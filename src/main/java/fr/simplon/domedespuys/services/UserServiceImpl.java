@@ -6,6 +6,12 @@ import fr.simplon.domedespuys.entities.User;
 import fr.simplon.domedespuys.repositories.UserRepository;
 import fr.simplon.domedespuys.services.interfaces.IUserService;
 import lombok.AllArgsConstructor;
+import lombok.NonNull;
+import org.springframework.security.core.userdetails.UserDetails;
+import org.springframework.security.core.userdetails.UserDetailsService;
+import org.springframework.security.core.userdetails.UsernameNotFoundException;
+import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
+import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 
 import java.time.LocalDateTime;
@@ -13,9 +19,11 @@ import java.time.LocalDateTime;
 
 @Service
 @AllArgsConstructor
-public class UserServiceImpl implements IUserService {
+public class UserServiceImpl implements IUserService, UserDetailsService {
 
     private UserRepository userRepository;
+    public BCryptPasswordEncoder passwordEncoder;
+
 
 
 
@@ -30,12 +38,17 @@ public class UserServiceImpl implements IUserService {
     @Override
     public User create(UserPostDTO dto) {
         User user = new User();
+
         user.setEmail(dto.email);
-        user.setPassword(dto.password);
+        //user.setPassword(dto.password);
+        user.setPassword(passwordEncoder.encode(dto.password));
         user.setFirstname(dto.firstName);
         user.setLastname(dto.lastName);
         user.setCreatedAt(LocalDateTime.now());
-        return userRepository.saveAndFlush(user);
+
+        userRepository.saveAndFlush(user);
+
+        return user;
     }
 
     @Override
@@ -63,4 +76,15 @@ public class UserServiceImpl implements IUserService {
         }
     }
 
+    @Override
+    public UserDetails loadUserByUsername(@NonNull String username) throws UsernameNotFoundException {
+        return userRepository.findByEmail(username)
+                .orElseThrow(() -> new UsernameNotFoundException("Java pas bien !"));
+
+//        return new org.springframework.security.core.userdetails.User(
+//                user.getEmail(),
+//                user.getPassword(),
+//                user.getAuthorities()
+//        );
+    }
 }
