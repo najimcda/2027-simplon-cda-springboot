@@ -14,7 +14,7 @@ import java.util.List;
 @NoArgsConstructor
 @Data
 @Entity
-public class Brand {
+public class Brand implements SluggerInterface{
 
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
@@ -36,5 +36,10 @@ public class Brand {
     @OneToMany(mappedBy = "brand")
     @JsonView(BrandView.Products.class)
     private List<Product> products = new ArrayList<>();
+
+    public String getFields(){
+        return label;
+    }
+
 
 }

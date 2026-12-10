@@ -42,11 +42,11 @@ public class User implements UserDetails {
 
     @Column(nullable = false)
     @JsonView(UserView.Firstname.class)
-    private String firstname;
+    private String firstName;
 
     @Column(nullable = false)
     @JsonView(UserView.Lastname.class)
-    private String lastname;
+    private String lastName;
 
     @Column(length = 80)
     private String phone;

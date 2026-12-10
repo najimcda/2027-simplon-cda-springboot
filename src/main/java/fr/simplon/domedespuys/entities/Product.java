@@ -15,7 +15,7 @@ import java.util.List;
 @NoArgsConstructor
 @Data
 @Entity
-public class Product {
+public class Product implements SluggerInterface {
 
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
@@ -64,6 +64,10 @@ public class Product {
             }
         }
         return null;
+    }
+
+    public String getFields(){
+        return label;
     }
 
 }

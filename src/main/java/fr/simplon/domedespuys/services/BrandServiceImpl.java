@@ -1,4 +1,4 @@
-package fr.simplon.domedespuys.service;
+package fr.simplon.domedespuys.services;
 
 import fr.simplon.domedespuys.dto.BrandDTO;
 import fr.simplon.domedespuys.entities.Brand;
@@ -59,7 +59,6 @@ public class BrandServiceImpl implements IBrandService {
     private void dtoToObject(BrandDTO dto, Brand brand) {
         brand.setLabel(dto.label);
         brand.setLogo(dto.logo);
-        brand.setSlug(slugger.slugify(dto.label));
         brandRepository.saveAndFlush(brand);
     }
 

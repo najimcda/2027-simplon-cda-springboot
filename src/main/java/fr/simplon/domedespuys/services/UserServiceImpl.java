@@ -42,8 +42,8 @@ public class UserServiceImpl implements IUserService, UserDetailsService {
         user.setEmail(dto.email);
         //user.setPassword(dto.password);
         user.setPassword(passwordEncoder.encode(dto.password));
-        user.setFirstname(dto.firstName);
-        user.setLastname(dto.lastName);
+        user.setFirstName(dto.firstName);
+        user.setLastName(dto.lastName);
         user.setCreatedAt(LocalDateTime.now());
 
         userRepository.saveAndFlush(user);
@@ -55,8 +55,8 @@ public class UserServiceImpl implements IUserService, UserDetailsService {
     public User update(String id, UserPutDTO dto) {
         User user = getById(id);
         if (user != null) {
-            user.setFirstname(dto.firstName);
-            user.setLastname(dto.lastName);
+            user.setFirstName(dto.firstName);
+            user.setLastName(dto.lastName);
             user.setPhone(dto.phone);
             userRepository.saveAndFlush(user);
         }

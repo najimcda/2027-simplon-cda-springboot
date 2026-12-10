@@ -50,7 +50,6 @@ public class ProductServiceImpl implements IProductService {
     private void dtoToObject(ProductDTO dto, Product product) {
         product.setLabel(dto.label);
         product.setDescription(dto.description);
-        product.setSlug(slugger.slugify(dto.label));
         product.setPrice(dto.price);
         productRepository.saveAndFlush(product);
     }

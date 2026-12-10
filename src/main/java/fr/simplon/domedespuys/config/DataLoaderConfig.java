@@ -114,8 +114,8 @@ public class DataLoaderConfig implements CommandLineRunner {
                 optionalUser.ifPresent(adress::setUser);
 
                 if (hasProbability(2, 4)) {
-                    adress.setFirstname(adress.getUser().getFirstname());
-                    adress.setLastname(adress.getUser().getLastname());
+                    adress.setFirstname(adress.getUser().getFirstName());
+                    adress.setLastname(adress.getUser().getLastName());
                     adress.setPhone(adress.getUser().getPhone());
                 } else {
                     adress.setFirstname(faker.name().firstName());
@@ -140,15 +140,15 @@ public class DataLoaderConfig implements CommandLineRunner {
 
             for (int i = 0; i < NB_USERS; i++) {
                 User user = new User();
-                user.setFirstname(faker.name().firstName());
-                user.setLastname(faker.name().lastName());
-                String email = faker.internet().emailAddress((user.getFirstname() + "." + user.getLastname()).toLowerCase());
+                user.setFirstName(faker.name().firstName());
+                user.setLastName(faker.name().lastName());
+                String email = faker.internet().emailAddress((user.getFirstName() + "." + user.getLastName()).toLowerCase());
                 user.setEmail(email);
                 String role = "[\"ROLE_USER\"]";
                 if (i == 1) {
                     role = "[\"ROLE_USER\", \"ROLE_ADMIN\"]";
-                    user.setFirstname("Admin");
-                    user.setLastname("Admin");
+                    user.setFirstName("Admin");
+                    user.setLastName("Admin");
                     user.setEmail("admin@domedespuys.fr");
                 }
                 user.setRoles(role);
